@@ -1,0 +1,929 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تميّز التعليمية - مازن محمد محروس</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti for celebrations -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- متغيرات الألوان المخصصة لتغيير جمالية المنصة بالكامل ديناميكياً من الإعدادات -->
+    <style id="dynamic-theme-style">
+        :root {
+            --color-primary: #6366f1; /* الأزرق النيون الافتراضي */
+            --color-primary-hover: #4f46e5;
+            --color-primary-glow: rgba(99, 102, 241, 0.2);
+            --color-primary-border: rgba(99, 102, 241, 0.4);
+        }
+    </style>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #050811; /* خلفية ليلية شديدة الفخامة مريحة للعين */
+            color: #f1f5f9;
+            transition: all 0.3s ease;
+        }
+        /* تطبيق ثيم الألوان الديناميكي المتغير من الإعدادات */
+        .theme-accent-bg { background-color: var(--color-primary) !important; }
+        .theme-accent-bg-hover:hover { background-color: var(--color-primary-hover) !important; }
+        .theme-accent-text { color: var(--color-primary) !important; }
+        .theme-accent-border { border-color: var(--color-primary) !important; }
+        .theme-accent-border-soft { border-color: var(--color-primary-border) !important; }
+        
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080c14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col transition-all duration-300 pb-24">
+
+    <div id="app" class="flex-1 flex flex-col">
+        <!-- رأس الصفحة الداكنة -->
+        <header class="shadow-md border-b border-slate-900 bg-slate-950/90 backdrop-blur-md">
+            <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="p-2.5 rounded-xl text-white flex items-center justify-center theme-accent-bg shadow-lg" id="logo-container">
+                        <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg md:text-xl font-black tracking-tight text-white" id="main-title">منصة تميّز التعليمية</h1>
+                        <p class="text-[10px] sm:text-xs text-slate-400">تصميم وتطوير المطور المتميز <span class="text-white font-bold">مازن محمد محروس</span></p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <!-- اسم الطالب السريع -->
+                    <span class="bg-slate-900/90 px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold border border-slate-850">
+                        <i class="fa-solid fa-user text-xs ml-1.5 theme-accent-text"></i>
+                        <span id="header-student-name">طالب متميز</span>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- المحتوى الرئيسي للمنصة -->
+        <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
+            <!-- كرت الترحيب والتقدم المتميز -->
+            <div class="mb-6 p-6 rounded-2xl text-white flex flex-col md:flex-row justify-between items-center gap-4 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border border-slate-900/80 shadow-lg shadow-black/40" id="hero-card">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-black mb-1">أهلاً بك يا <span id="hero-student-name" class="theme-accent-text underline decoration-wavy underline-offset-4">طالب متميز</span> 👋</h2>
+                    <p class="text-xs md:text-sm text-slate-300">أنجز جميع مهماتك اليومية بنجاح وتوج بأفخم الشهادات المحفوظة تلقائياً.</p>
+                </div>
+                <div class="flex gap-4">
+                    <div class="bg-slate-950/60 px-4 py-3 rounded-xl text-center min-w-[100px] border border-slate-800">
+                        <span class="block text-xl md:text-2xl font-black theme-accent-text" id="counter-done-tasks">0</span>
+                        <span class="text-[10px] text-slate-500 font-semibold">مهام منجزة</span>
+                    </div>
+                    <div class="bg-slate-950/60 px-4 py-3 rounded-xl text-center min-w-[100px] border border-slate-800">
+                        <span class="block text-xl md:text-2xl font-black text-amber-500" id="counter-certs">0</span>
+                        <span class="text-[10px] text-slate-500 font-semibold">شهاداتي</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- عرض تبويبات المنصة الأربعة -->
+            <div class="grid grid-cols-1 gap-6">
+                
+                <!-- 1. القسم اللفظي -->
+                <section id="tab-verbal" class="tab-content bg-slate-900/40 rounded-2xl shadow-xl border border-slate-900 p-6">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-6">
+                        <div class="flex items-center gap-3">
+                            <span class="p-3 bg-emerald-950/30 text-emerald-400 rounded-xl border border-emerald-900/30">
+                                <i class="fa-solid fa-book-open text-xl"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">القسم اللفظي للمهمات</h3>
+                                <p class="text-xs text-slate-400">مهماتك المخصصة لاستيعاب المقروء، التناظر اللفظي، وإكمال الجمل</p>
+                            </div>
+                        </div>
+                        <button onclick="checkSectionCompletion('verbal')" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition-colors">
+                            <i class="fa-solid fa-award"></i> طلب الشهادة
+                        </button>
+                    </div>
+
+                    <!-- مدخل المهام -->
+                    <div class="flex gap-2 mb-6">
+                        <input type="text" id="input-task-verbal" placeholder="اكتب مهمتك اللفظية الجديدة هنا..." class="flex-1 px-4 py-3 rounded-xl border border-slate-800 bg-slate-950 text-slate-100 focus:outline-none focus:ring-1 focus:ring-emerald-500 text-sm">
+                        <button onclick="addTask('verbal')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-xl font-bold text-sm transition-colors flex items-center gap-2">
+                            <i class="fa-solid fa-plus"></i> إضافة
+                        </button>
+                    </div>
+
+                    <!-- قائمة المهام للفظي -->
+                    <div id="list-tasks-verbal" class="space-y-3"></div>
+                </section>
+
+                <!-- 2. القسم الكمي -->
+                <section id="tab-quantitative" class="tab-content hidden bg-slate-900/40 rounded-2xl shadow-xl border border-slate-900 p-6">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-6">
+                        <div class="flex items-center gap-3">
+                            <span class="p-3 bg-blue-950/30 text-blue-400 rounded-xl border border-blue-900/30">
+                                <i class="fa-solid fa-calculator text-xl"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">القسم الكمي للمهمات</h3>
+                                <p class="text-xs text-slate-400">مهمات المسائل الحسابية، الجبر، الهندسة، والمقارنات</p>
+                            </div>
+                        </div>
+                        <button onclick="checkSectionCompletion('quantitative')" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg flex items-center gap-2 transition-colors">
+                            <i class="fa-solid fa-award"></i> طلب الشهادة
+                        </button>
+                    </div>
+
+                    <!-- مدخل المهام -->
+                    <div class="flex gap-2 mb-6">
+                        <input type="text" id="input-task-quantitative" placeholder="اكتب مهمتك الكمية الجديدة هنا..." class="flex-1 px-4 py-3 rounded-xl border border-slate-800 bg-slate-950 text-slate-100 focus:outline-none focus:ring-1 focus:ring-blue-500 text-sm">
+                        <button onclick="addTask('quantitative')" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl font-bold text-sm transition-colors flex items-center gap-2">
+                            <i class="fa-solid fa-plus"></i> إضافة
+                        </button>
+                    </div>
+
+                    <!-- قائمة المهام للكمي -->
+                    <div id="list-tasks-quantitative" class="space-y-3"></div>
+                </section>
+
+                <!-- 3. قسم شهاداتي (مقسم لتبويبات واضحة مع زر الحذف الجانبي الخارجي الفعال المباشر) -->
+                <section id="tab-certificates" class="tab-content hidden bg-slate-900/40 rounded-2xl shadow-xl border border-slate-900 p-6">
+                    <div class="border-b border-slate-800 pb-4 mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div class="flex items-center gap-3">
+                            <span class="p-3 bg-amber-950/30 text-amber-400 rounded-xl border border-amber-900/30">
+                                <i class="fa-solid fa-award text-xl"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">معرض شهاداتي الفاخرة</h3>
+                                <p class="text-xs text-slate-400">تُحفظ شهاداتك بأمان وبشكل مستقل ومقسّم حتى عند تفريغ المهام لكتابة غيرها</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تبويبات الفرز لقسم شهاداتي -->
+                    <div class="flex border-b border-slate-800 mb-6 bg-slate-950/50 p-1.5 rounded-xl border border-slate-850">
+                        <button onclick="switchCertCategory('verbal')" id="cert-cat-verbal" class="cert-category-tab flex-1 py-3 text-center text-xs sm:text-sm font-bold rounded-lg transition-all text-amber-500 bg-slate-900 border border-slate-800">
+                            <i class="fa-solid fa-book-open ml-1.5"></i> شهادات اللفظي
+                        </button>
+                        <button onclick="switchCertCategory('quantitative')" id="cert-cat-quantitative" class="cert-category-tab flex-1 py-3 text-center text-xs sm:text-sm font-bold rounded-lg transition-all text-slate-500 hover:text-white">
+                            <i class="fa-solid fa-calculator ml-1.5"></i> شهادات الكمي
+                        </button>
+                    </div>
+
+                    <!-- قائمة عرض الشهادات المحدثة -->
+                    <div id="list-certificates" class="space-y-6">
+                        <!-- تضاف هنا تلقائياً -->
+                    </div>
+                </section>
+
+                <!-- 4. قسم الإعدادات (لتعديل المظهر، اسم الطالب، وتغيير الألوان) -->
+                <section id="tab-settings" class="tab-content hidden bg-slate-900/40 rounded-2xl shadow-xl border border-slate-900 p-6">
+                    <div class="border-b border-slate-800 pb-4 mb-6 flex items-center gap-3">
+                        <span class="p-3 bg-slate-950 text-slate-300 rounded-xl border border-slate-800">
+                            <i class="fa-solid fa-gears text-xl"></i>
+                        </span>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">الإعدادات وتخصيص المظهر</h3>
+                            <p class="text-xs text-slate-400">تحكم بالاسم المعتمد لتجهيز شهاداتك، وغيّر الألوان الجمالية بكبسة زر</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- اسم الطالب المعتمد -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-300 mb-2">اسم الطالب المعتمد في الشهادات:</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="input-student-name" value="طالب متميز" placeholder="اكتب اسم الطالب بالكامل..." class="max-w-md w-full px-4 py-3 rounded-xl border border-slate-800 bg-slate-950 text-white focus:ring-1 focus:ring-indigo-500 focus:outline-none font-bold text-sm">
+                                <button onclick="saveStudentName()" class="theme-accent-bg theme-accent-bg-hover text-white px-6 py-3 rounded-xl font-bold text-xs transition-all shadow-md">
+                                    تحديث الاسم
+                                </button>
+                            </div>
+                            <p class="text-[10px] text-slate-500 mt-1">سيتم كتابة هذا الاسم بدقة متناهية على كافة الشهادات المصدرة لاحقاً.</p>
+                        </div>
+
+                        <!-- خيارات الألوان الجمالية والثيمات المخصصة -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-300 mb-3 text-indigo-400"><i class="fa-solid fa-palette ml-1"></i> غيّر ثيم وألوان المنصة بالكامل:</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+                                <!-- النيون الأزرق -->
+                                <button onclick="changeThemePalette('#6366f1', '#4f46e5')" class="flex flex-col items-center justify-center p-3 rounded-xl border border-slate-800 bg-slate-950 hover:border-indigo-500/50 transition-all">
+                                    <span class="w-6 h-6 rounded-full bg-indigo-500 mb-2 block ring-2 ring-slate-800"></span>
+                                    <span class="text-[10px] font-semibold text-slate-300">أزرق نيون</span>
+                                </button>
+                                <!-- الزمردي المتوهج -->
+                                <button onclick="changeThemePalette('#10b981', '#059669')" class="flex flex-col items-center justify-center p-3 rounded-xl border border-slate-800 bg-slate-950 hover:border-emerald-500/50 transition-all">
+                                    <span class="w-6 h-6 rounded-full bg-emerald-500 mb-2 block ring-2 ring-slate-800"></span>
+                                    <span class="text-[10px] font-semibold text-slate-300">زمردي مشرق</span>
+                                </button>
+                                <!-- الأرجواني الملكي -->
+                                <button onclick="changeThemePalette('#a855f7', '#9333ea')" class="flex flex-col items-center justify-center p-3 rounded-xl border border-slate-800 bg-slate-950 hover:border-purple-500/50 transition-all">
+                                    <span class="w-6 h-6 rounded-full bg-purple-500 mb-2 block ring-2 ring-slate-800"></span>
+                                    <span class="text-[10px] font-semibold text-slate-300">أرجواني ملكي</span>
+                                </button>
+                                <!-- الياقوتي الناري -->
+                                <button onclick="changeThemePalette('#ef4444', '#dc2626')" class="flex flex-col items-center justify-center p-3 rounded-xl border border-slate-800 bg-slate-950 hover:border-red-500/50 transition-all">
+                                    <span class="w-6 h-6 rounded-full bg-red-500 mb-2 block ring-2 ring-slate-800"></span>
+                                    <span class="text-[10px] font-semibold text-slate-300">ياقوتي أحمر</span>
+                                </button>
+                                <!-- الذهبي الكلاسيكي -->
+                                <button onclick="changeThemePalette('#f59e0b', '#d97706')" class="flex flex-col items-center justify-center p-3 rounded-xl border border-slate-800 bg-slate-950 hover:border-amber-500/50 transition-all">
+                                    <span class="w-6 h-6 rounded-full bg-amber-500 mb-2 block ring-2 ring-slate-800"></span>
+                                    <span class="text-[10px] font-semibold text-slate-300">ذهبي متوهج</span>
+                                </button>
+                                <!-- الوردي الأنيق -->
+                                <button onclick="changeThemePalette('#ec4899', '#db2777')" class="flex flex-col items-center justify-center p-3 rounded-xl border border-slate-800 bg-slate-950 hover:border-pink-500/50 transition-all">
+                                    <span class="w-6 h-6 rounded-full bg-pink-500 mb-2 block ring-2 ring-slate-800"></span>
+                                    <span class="text-[10px] font-semibold text-slate-300">وردي دافئ</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- إعلان المطور والتحكم الإجباري بالحقوق الفكرية -->
+                        <div class="pt-8 border-t border-slate-800 text-center">
+                            <div class="inline-block bg-slate-950/80 px-6 py-5 rounded-2xl border border-slate-800 shadow-md">
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    حقوق الملكية الفكرية والبرمجة محفوظة 2026 ©<br>
+                                    <span class="text-sm md:text-base font-extrabold text-white block mt-2">هذه المنصة تحت تصميم وتطوير <span class="theme-accent-text font-black">مازن محمد محروس</span></span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- التبويبات السفلية للمنصة (Navigation Bar) أربعة أزرار فقط -->
+        <nav class="fixed bottom-0 left-0 right-0 bg-slate-950/95 backdrop-blur-md border-t border-slate-900 shadow-2xl z-50 transition-colors">
+            <div class="max-w-xl mx-auto flex justify-around items-center py-2 px-4">
+                <button onclick="showTab('verbal')" id="nav-verbal" class="nav-btn flex flex-col items-center justify-center p-2 theme-accent-text font-extrabold transition-all">
+                    <i class="fa-solid fa-book-open text-xl mb-1"></i>
+                    <span class="text-[10px]">اللفظي</span>
+                </button>
+
+                <button onclick="showTab('quantitative')" id="nav-quantitative" class="nav-btn flex flex-col items-center justify-center p-2 text-slate-500 hover:text-white transition-all">
+                    <i class="fa-solid fa-calculator text-xl mb-1"></i>
+                    <span class="text-[10px]">الكمي</span>
+                </button>
+
+                <button onclick="showTab('certificates')" id="nav-certificates" class="nav-btn flex flex-col items-center justify-center p-2 text-slate-500 hover:text-white transition-all relative">
+                    <i class="fa-solid fa-award text-xl mb-1"></i>
+                    <span class="text-[10px]">شهاداتي</span>
+                    <span id="badge-certs-count" class="hidden absolute top-1 right-3 bg-amber-500 text-white text-[8px] px-1.5 py-0.5 rounded-full font-bold">0</span>
+                </button>
+
+                <button onclick="showTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center justify-center p-2 text-slate-500 hover:text-white transition-all">
+                    <i class="fa-solid fa-gears text-xl mb-1"></i>
+                    <span class="text-[10px]">الإعدادات</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- نافذة المودال للتنبيهات المخصصة والآمنة لتجنب iframe blocking -->
+    <div id="alert-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl scale-95 transition-all">
+            <div id="alert-icon-wrapper" class="w-14 h-14 rounded-full bg-slate-950 text-indigo-400 flex items-center justify-center text-2xl mx-auto mb-4 border border-slate-800">
+                <i class="fa-solid fa-circle-info" id="alert-icon"></i>
+            </div>
+            <h4 class="text-base font-bold text-white mb-2" id="alert-title">تنبيه</h4>
+            <p class="text-xs text-slate-400 mb-6 leading-relaxed" id="alert-message">رسالة التنبيه الافتراضية هنا.</p>
+            <button onclick="closeAlertModal()" class="w-full py-2.5 theme-accent-bg theme-accent-bg-hover text-white font-bold rounded-xl text-xs transition-colors" id="alert-btn">
+                موافق
+            </button>
+        </div>
+    </div>
+
+    <!-- نافذة تعديل المهام التفاعلية -->
+    <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <h4 class="text-base font-bold text-white mb-4 flex items-center gap-2"><i class="fa-solid fa-pen-to-square theme-accent-text"></i> تعديل نص المهمة</h4>
+            <input type="hidden" id="edit-task-id">
+            <input type="hidden" id="edit-task-section">
+            <textarea id="edit-task-text" rows="3" class="w-full p-3 rounded-xl border border-slate-800 bg-slate-950 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-4"></textarea>
+            <div class="flex gap-2">
+                <button onclick="saveEditedTask()" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition-colors">
+                    حفظ التغييرات
+                </button>
+                <button onclick="closeEditModal()" class="px-4 py-2.5 bg-slate-850 text-slate-300 font-bold rounded-xl text-xs transition-colors">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // -------------------------------------------------------------
+        // إدارة الحالة الافتراضية المبدئية (State Management)
+        // -------------------------------------------------------------
+        const state = {
+            studentName: 'طالب متميز',
+            verbalTasks: [
+                { id: 1, text: 'دراسة وتلخيص قطعة استيعاب المقروء حول الكسوف والخسوف', completed: false },
+                { id: 2, text: 'حل 50 سؤالاً من تجميعات التناظر اللفظي لعام 1447', completed: true },
+                { id: 3, text: 'مراجعة جمل الخطأ السياقي الأكثر تكراراً في قياس', completed: false }
+            ],
+            quantitativeTasks: [
+                { id: 1, text: 'فهم ومراجعة قوانين الزوايا في المثلث المتطابق والمنشور', completed: false },
+                { id: 2, text: 'حل اختبار مقارنات هندسية وحسابية شامل للسرعة والعمل', completed: false }
+            ],
+            certificates: [], // أرشيف نظيف كلياً في البداية لتجنب تكرار الشهادة الافتراضية
+            themePrimary: '#6366f1',
+            themeHover: '#4f46e5',
+            currentCertCategory: 'verbal'
+        };
+
+        // -------------------------------------------------------------
+        // تهيئة وتشغيل وإدارة واجهات المنصة وحفظ البيانات
+        // -------------------------------------------------------------
+        window.onload = function() {
+            // تحميل البيانات القديمة المضمونة أولاً
+            loadFromLocalStorage();
+
+            // تطبيق الهوية المحددة بصرياً دون استدعاء دالة الحفظ المكررة
+            applyThemeStylesOnly(state.themePrimary, state.themeHover);
+
+            // تطبيق الوضع الداكن بشكل فوري وتثبيته كلياً
+            document.documentElement.classList.add('dark');
+            document.body.className = "bg-[#050811] text-slate-100 min-h-screen flex flex-col transition-all duration-300 pb-24";
+
+            renderTasks('verbal');
+            renderTasks('quantitative');
+            renderCertificates();
+            updateDashboardWidgets();
+
+            document.getElementById('input-student-name').value = state.studentName;
+            document.getElementById('header-student-name').textContent = state.studentName;
+            document.getElementById('hero-student-name').textContent = state.studentName;
+        };
+
+        // دالة تطبيق التنسيق البصري الخالص لحل تداخل الحفظ والتحميل
+        function applyThemeStylesOnly(primary, hover) {
+            const styleElement = document.getElementById('dynamic-theme-style');
+            styleElement.innerHTML = `
+                :root {
+                    --color-primary: ${primary};
+                    --color-primary-hover: ${hover};
+                    --color-primary-glow: ${primary}26;
+                    --color-primary-border: ${primary}66;
+                }
+            `;
+        }
+
+        // دالة تغيير الثيم واستدعاء الحفظ (فقط عند نقرة المستخدم)
+        function changeThemePalette(primary, hover) {
+            state.themePrimary = primary;
+            state.themeHover = hover;
+            applyThemeStylesOnly(primary, hover);
+            saveToLocalStorage();
+            renderCertificates();
+        }
+
+        // -------------------------------------------------------------
+        // التنقل بين التبويبات الأربعة
+        // -------------------------------------------------------------
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = "nav-btn flex flex-col items-center justify-center p-2 text-slate-500 hover:text-white transition-all";
+            });
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            if (activeBtn) {
+                activeBtn.className = "nav-btn flex flex-col items-center justify-center p-2 theme-accent-text font-extrabold transition-all";
+            }
+
+            if (tabName === 'certificates') {
+                renderCertificates();
+            }
+        }
+
+        // -------------------------------------------------------------
+        // إدارة المهام (Tasks Management)
+        // -------------------------------------------------------------
+        function renderTasks(section) {
+            const listContainer = document.getElementById(`list-tasks-${section}`);
+            const tasks = section === 'verbal' ? state.verbalTasks : state.quantitativeTasks;
+
+            if (tasks.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="text-center py-8 text-slate-500 text-sm">
+                        <i class="fa-regular fa-clipboard text-3xl mb-2 block text-slate-800"></i>
+                        المنصة فارغة، أضف مهمة جديدة الآن بالأعلى!
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = '';
+            tasks.forEach(task => {
+                const taskCard = document.createElement('div');
+                taskCard.className = `flex items-center justify-between p-4 rounded-xl border transition-all ${
+                    task.completed 
+                    ? 'bg-emerald-950/20 border-emerald-900/60' 
+                    : 'bg-slate-950/40 border-slate-900 hover:border-slate-800'
+                }`;
+
+                taskCard.innerHTML = `
+                    <div class="flex items-center gap-3 flex-1 min-w-0">
+                        <button onclick="toggleTaskStatus('${section}', ${task.id})" class="focus:outline-none flex-shrink-0">
+                            ${task.completed 
+                                ? `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>`
+                                : `<span class="w-6 h-6 rounded-full border-2 border-slate-700 hover:border-indigo-400 block"></span>`
+                            }
+                        </button>
+                        <span class="text-sm font-semibold truncate ${task.completed ? 'line-through text-slate-500' : 'text-slate-200'}">
+                            ${task.text}
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1 mr-2 flex-shrink-0">
+                        <button onclick="openEditModal('${section}', ${task.id})" class="p-2 hover:bg-slate-800 text-slate-400 hover:text-indigo-400 rounded-lg transition-colors" title="تعديل">
+                            <i class="fa-solid fa-pen-to-square text-xs"></i>
+                        </button>
+                        <button onclick="deleteTask('${section}', ${task.id})" class="p-2 hover:bg-slate-800 text-slate-400 hover:text-red-400 rounded-lg transition-colors" title="حذف">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `;
+                listContainer.appendChild(taskCard);
+            });
+        }
+
+        function addTask(section) {
+            const input = document.getElementById(`input-task-${section}`);
+            const text = input.value.trim();
+            if (!text) {
+                showAlert('حقل فارغ', 'يرجى كتابة نص المهمة أولاً قبل محاولة الإضافة.', 'warning');
+                return;
+            }
+
+            const newTask = {
+                id: Date.now(),
+                text: text,
+                completed: false
+            };
+
+            if (section === 'verbal') {
+                state.verbalTasks.push(newTask);
+            } else {
+                state.quantitativeTasks.push(newTask);
+            }
+
+            input.value = '';
+            renderTasks(section);
+            saveToLocalStorage();
+            updateDashboardWidgets();
+        }
+
+        function toggleTaskStatus(section, id) {
+            const tasks = section === 'verbal' ? state.verbalTasks : state.quantitativeTasks;
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.completed = !task.completed;
+                renderTasks(section);
+                saveToLocalStorage();
+                updateDashboardWidgets();
+
+                if (task.completed) {
+                    triggerConfettiMini();
+                }
+            }
+        }
+
+        function deleteTask(section, id) {
+            if (section === 'verbal') {
+                state.verbalTasks = state.verbalTasks.filter(t => t.id !== id);
+            } else {
+                state.quantitativeTasks = state.quantitativeTasks.filter(t => t.id !== id);
+            }
+            renderTasks(section);
+            saveToLocalStorage();
+            updateDashboardWidgets();
+        }
+
+        function openEditModal(section, id) {
+            const tasks = section === 'verbal' ? state.verbalTasks : state.quantitativeTasks;
+            const task = tasks.find(t => t.id === id);
+            if (!task) return;
+
+            document.getElementById('edit-task-id').value = id;
+            document.getElementById('edit-task-section').value = section;
+            document.getElementById('edit-task-text').value = task.text;
+            document.getElementById('edit-modal').classList.remove('hidden');
+        }
+
+        function closeEditModal() {
+            document.getElementById('edit-modal').classList.add('hidden');
+        }
+
+        function saveEditedTask() {
+            const id = parseInt(document.getElementById('edit-task-id').value);
+            const section = document.getElementById('edit-task-section').value;
+            const newText = document.getElementById('edit-task-text').value.trim();
+
+            if (!newText) {
+                showAlert('تنبيه', 'لا يمكن حفظ المهمة فارغة تماماً!', 'error');
+                return;
+            }
+
+            const tasks = section === 'verbal' ? state.verbalTasks : state.quantitativeTasks;
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.text = newText;
+                renderTasks(section);
+                saveToLocalStorage();
+                closeEditModal();
+            }
+        }
+
+        // -------------------------------------------------------------
+        // إدارة الشهادات وحذفها الفوري (Instant Delete & Render)
+        // -------------------------------------------------------------
+        const certificateStyles = [
+            {
+                bgGradient: 'from-amber-950/40 to-slate-900',
+                border: 'border-amber-500/40',
+                textTitle: 'text-amber-400',
+                badgeBg: 'bg-amber-950 text-amber-400 border border-amber-900'
+            },
+            {
+                bgGradient: 'from-blue-950/40 to-slate-900',
+                border: 'border-blue-500/40',
+                textTitle: 'text-blue-400',
+                badgeBg: 'bg-blue-950 text-blue-400 border border-blue-900'
+            },
+            {
+                bgGradient: 'from-emerald-950/40 to-slate-900',
+                border: 'border-emerald-500/40',
+                textTitle: 'text-emerald-400',
+                badgeBg: 'bg-emerald-950 text-emerald-400 border border-emerald-900'
+            },
+            {
+                bgGradient: 'from-purple-950/40 to-slate-900',
+                border: 'border-purple-500/40',
+                textTitle: 'text-purple-400',
+                badgeBg: 'bg-purple-950 text-purple-400 border border-purple-900'
+            }
+        ];
+
+        function checkSectionCompletion(section) {
+            const tasks = section === 'verbal' ? state.verbalTasks : state.quantitativeTasks;
+            
+            if (tasks.length === 0) {
+                showAlert('لا توجد مهام', 'الرجاء كتابة وتدوين مهامك أولاً بالقسم وتأديتها بنجاح.', 'info');
+                return;
+            }
+
+            const allDone = tasks.every(t => t.completed);
+            if (!allDone) {
+                const pendingCount = tasks.filter(t => !t.completed).length;
+                showAlert('مهام معلقة', `متبقي لديك عدد (${pendingCount}) مهمة غير مكتملة بالقسم لحيازة هذه الشهادة المرموقة.`, 'warning');
+                return;
+            }
+
+            const styleIndex = Math.floor(Math.random() * 4);
+            const today = getFormattedDate();
+            const sectionTitle = section === 'verbal' ? 'القسم اللفظي' : 'القسم الكمي';
+            
+            const newCert = {
+                id: 'cert-' + Date.now() + '-' + Math.floor(Math.random()*1000),
+                type: section,
+                title: `شهادة تميز وإتقان (${sectionTitle})`,
+                student: state.studentName,
+                date: today,
+                styleIndex: styleIndex
+            };
+
+            state.certificates.push(newCert);
+            saveToLocalStorage();
+            renderCertificates();
+            updateDashboardWidgets();
+
+            triggerConfettiMajor();
+
+            showAlert('تهانينا البالغة! 🎉', `لقد أنجزت كافة المهام بالقسم بنجاح! تم رصد وتصدير شهادة إنجاز ${sectionTitle} وحفظها بأمان داخل أرشيف شهاداتي الخاص بك.`, 'success');
+        }
+
+        function switchCertCategory(category) {
+            state.currentCertCategory = category;
+            
+            document.querySelectorAll('.cert-category-tab').forEach(btn => {
+                btn.className = "cert-category-tab flex-1 py-3 text-center text-xs sm:text-sm font-bold rounded-lg transition-all text-slate-500 hover:text-white";
+            });
+            
+            const activeTab = document.getElementById(`cert-cat-${category}`);
+            if (category === 'verbal') {
+                activeTab.className = "cert-category-tab flex-1 py-3 text-center text-xs sm:text-sm font-bold rounded-lg transition-all text-amber-400 bg-slate-900 shadow-xs border border-slate-800";
+            } else if (category === 'quantitative') {
+                activeTab.className = "cert-category-tab flex-1 py-3 text-center text-xs sm:text-sm font-bold rounded-lg transition-all text-blue-400 bg-slate-900 shadow-xs border border-slate-800";
+            }
+
+            renderCertificates();
+        }
+
+        function renderCertificates() {
+            const listContainer = document.getElementById('list-certificates');
+            const allCerts = state.certificates;
+
+            document.getElementById('badge-certs-count').textContent = allCerts.length;
+            if (allCerts.length > 0) {
+                document.getElementById('badge-certs-count').classList.remove('hidden');
+            } else {
+                document.getElementById('badge-certs-count').classList.add('hidden');
+            }
+
+            let filteredCerts = [];
+            let emptyMessage = "";
+
+            if (state.currentCertCategory === 'verbal') {
+                filteredCerts = allCerts.filter(c => c.type === 'verbal');
+                emptyMessage = `
+                    <div class="p-6 bg-slate-950/40 rounded-2xl border border-slate-800/80 text-center space-y-4">
+                        <div class="w-16 h-16 bg-amber-500/10 text-amber-400 rounded-full flex items-center justify-center mx-auto text-3xl">
+                            <i class="fa-solid fa-ribbon"></i>
+                        </div>
+                        <h4 class="text-base font-extrabold text-white">✨ كن فصيحاً بليغاً يا بطل!</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed max-w-md mx-auto">
+                            لا توجد شهادات لفظية حتى الآن. ابدأ بكتابة وتأدية مهام التناظر اللفظي، إكمال الجمل، والخطأ السياقي في تبويب اللفظي. عند إنجازها بالكامل، ستحصل فوراً على شهادة فاخرة تليق بفصاحتك هنا!
+                        </p>
+                    </div>
+                `;
+            } else if (state.currentCertCategory === 'quantitative') {
+                filteredCerts = allCerts.filter(c => c.type === 'quantitative');
+                emptyMessage = `
+                    <div class="p-6 bg-slate-950/40 rounded-2xl border border-slate-800/80 text-center space-y-4">
+                        <div class="w-16 h-16 bg-blue-500/10 text-blue-400 rounded-full flex items-center justify-center mx-auto text-3xl">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <h4 class="text-base font-extrabold text-white">⚡ أيقظ العبقري الرياضي بداخلك!</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed max-w-md mx-auto">
+                            لا توجد شهادات كمية بعد. تغلّب على عقبات المسائل الحسابية، قوانين الهندسة، والمقارنات. أكمل مهامك في تبويب الكمي الآن لتتوج بشهادة إتقان رياضية تثبت قوتك الذهنية!
+                        </p>
+                    </div>
+                `;
+            }
+
+            if (filteredCerts.length === 0) {
+                listContainer.innerHTML = emptyMessage;
+                return;
+            }
+
+            listContainer.innerHTML = '';
+            filteredCerts.forEach((cert) => {
+                const style = certificateStyles[cert.styleIndex % certificateStyles.length];
+                
+                const certRow = document.createElement('div');
+                certRow.className = "flex flex-col lg:flex-row items-stretch gap-4 bg-slate-950/40 p-4 rounded-3xl border border-slate-900 shadow-md relative";
+                
+                certRow.innerHTML = `
+                    <!-- 1. الشهادة الفاخرة نفسها (نظيفة ونقية تماماً لمظهر فاخر دائم) -->
+                    <div class="flex-1 p-5 sm:p-8 rounded-2xl border-2 ${style.border} bg-gradient-to-tr ${style.bgGradient} relative overflow-hidden">
+                        <!-- العلامة المائية بالخلفية -->
+                        <div class="absolute -right-8 -bottom-8 opacity-5 pointer-events-none text-[120px] sm:text-[160px]">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        
+                        <div class="border border-white/5 p-4 sm:p-6 rounded-xl h-full flex flex-col justify-between">
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-10 h-10 rounded-full flex items-center justify-center text-base ${style.badgeBg}">
+                                        <i class="fa-solid fa-award"></i>
+                                    </span>
+                                    <div>
+                                        <h4 class="text-xs sm:text-sm font-black ${style.textTitle}">${cert.title}</h4>
+                                        <p class="text-[9px] text-slate-500 font-semibold">رقم التوثيق الرقمي: #MAZEN-${cert.id.split('-')[2] || '99'}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-center space-y-3 my-6">
+                                <span class="text-[9px] sm:text-xs uppercase tracking-widest text-slate-400 block font-bold">وثيقة تميز علمي وتربوي</span>
+                                <h2 class="text-sm sm:text-base font-bold text-slate-300">تمنح هذه الشهادة بكل فخر واعتزاز إلى الطالب:</h2>
+                                <div class="inline-block px-6 py-1.5 border-b-2 border-slate-800 text-base sm:text-2xl font-black text-white my-1">
+                                    ${cert.student}
+                                </div>
+                                <p class="max-w-md mx-auto text-[10px] sm:text-xs text-slate-400 leading-relaxed">
+                                    وذلك لجهوده المتميزة وإتمامه بنجاح باهر لكافة أهداف ومجالات 
+                                    <strong>${cert.type === 'verbal' ? 'القسم اللفظي' : 'القسم الكمي'}</strong> بنسبة أداء متميزة متقدمة.
+                                </p>
+                            </div>
+
+                            <!-- السطر السفلي للشهادة ويحتوي على اسم المطوّر مازن محروس المعتمد -->
+                            <div class="flex justify-between items-center pt-4 border-t border-white/5 text-[9px] sm:text-[10px] text-slate-500">
+                                <div class="text-right">
+                                    <span>تاريخ الإصدار: </span>
+                                    <strong class="text-slate-300">${cert.date}</strong>
+                                </div>
+                                <div class="text-left">
+                                    <span class="block text-[8px] text-slate-500">تصميم وتطوير المطور المعتمد</span>
+                                    <strong class="text-slate-200 font-black">مازن محمد محروس</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. لوحة التحكم الجانبية بالشهادة مع زر الحذف الفوري السريع والمضمون بنسبة 100% -->
+                    <div class="flex lg:flex-col justify-center items-center gap-3 px-2 flex-shrink-0">
+                        <button onclick="deleteCertificate('${cert.id}')" class="w-full lg:w-auto px-4 py-3 bg-red-950/40 text-red-400 hover:bg-red-900 hover:text-white rounded-xl border border-red-900/50 flex items-center justify-center gap-2 text-xs font-bold transition-all shadow-md cursor-pointer" title="حذف الشهادة">
+                            <i class="fa-solid fa-trash-can"></i> حذف الشهادة
+                        </button>
+                    </div>
+                `;
+                listContainer.appendChild(certRow);
+            });
+        }
+
+        // دالة حذف الشهادة المحدثة والمباشرة بنقرة واحدة بدون مشاكل
+        function deleteCertificate(id) {
+            state.certificates = state.certificates.filter(c => c.id !== id);
+            saveToLocalStorage();
+            renderCertificates();
+            updateDashboardWidgets();
+            showAlert('تم الحذف', 'تم إزالة الشهادة المحددة فوراً وبنجاح من أرشيف شهاداتك.', 'success');
+        }
+
+        // -------------------------------------------------------------
+        // قسم الإعدادات وتحديث الاسم
+        // -------------------------------------------------------------
+        function saveStudentName() {
+            const nameInput = document.getElementById('input-student-name');
+            const name = nameInput.value.trim();
+            if (!name) {
+                showAlert('الاسم مطلوب', 'يرجى كتابة اسم صحيح لاعتماده في الشهادات الممنوحة.', 'error');
+                return;
+            }
+
+            state.studentName = name;
+            
+            document.getElementById('header-student-name').textContent = name;
+            document.getElementById('hero-student-name').textContent = name;
+            
+            saveToLocalStorage();
+            renderCertificates(); // تحديث فوري لأسماء الشهادات
+            showAlert('تم الحفظ', 'تم تحديث الاسم المعتمد بنجاح، وسيظهر على الشهادات الصادرة فوراً.', 'success');
+        }
+
+        // -------------------------------------------------------------
+        // أدوات مساعدة واحتفالات
+        // -------------------------------------------------------------
+        function updateDashboardWidgets() {
+            const completedVerbal = state.verbalTasks.filter(t => t.completed).length;
+            const completedQuant = state.quantitativeTasks.filter(t => t.completed).length;
+            
+            document.getElementById('counter-done-tasks').textContent = completedVerbal + completedQuant;
+            document.getElementById('counter-certs').textContent = state.certificates.length;
+        }
+
+        function getFormattedDate() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            let mm = today.getMonth() + 1;
+            let dd = today.getDate();
+
+            if (dd < 10) dd = '0' + dd;
+            if (mm < 10) mm = '0' + mm;
+
+            return yyyy + '-' + mm + '-' + dd;
+        }
+
+        function triggerConfettiMini() {
+            confetti({
+                particleCount: 20,
+                spread: 30,
+                origin: { y: 0.85 }
+            });
+        }
+
+        function triggerConfettiMajor() {
+            const duration = 2 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        function showAlert(title, message, type = 'info') {
+            const modal = document.getElementById('alert-modal');
+            const alertTitle = document.getElementById('alert-title');
+            const alertMsg = document.getElementById('alert-message');
+            const iconWrapper = document.getElementById('alert-icon-wrapper');
+            const icon = document.getElementById('alert-icon');
+            const btn = document.getElementById('alert-btn');
+
+            alertTitle.textContent = title;
+            alertMsg.textContent = message;
+
+            if (type === 'success') {
+                iconWrapper.className = 'w-14 h-14 rounded-full bg-emerald-950 text-emerald-400 flex items-center justify-center text-2xl mx-auto mb-4 border border-emerald-900';
+                icon.className = 'fa-solid fa-circle-check';
+                btn.className = 'w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition-colors';
+            } else if (type === 'warning') {
+                iconWrapper.className = 'w-14 h-14 rounded-full bg-amber-950 text-amber-500 flex items-center justify-center text-2xl mx-auto mb-4 border border-amber-900';
+                icon.className = 'fa-solid fa-triangle-exclamation';
+                btn.className = 'w-full py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl text-xs transition-colors';
+            } else if (type === 'error') {
+                iconWrapper.className = 'w-14 h-14 rounded-full bg-red-950 text-red-400 flex items-center justify-center text-2xl mx-auto mb-4 border border-red-900';
+                icon.className = 'fa-solid fa-circle-xmark';
+                btn.className = 'w-full py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs transition-colors';
+            } else {
+                iconWrapper.className = 'w-14 h-14 rounded-full bg-slate-950 text-indigo-400 flex items-center justify-center text-2xl mx-auto mb-4 border border-slate-800';
+                icon.className = 'fa-solid fa-circle-info';
+                btn.className = 'w-full py-2.5 theme-accent-bg theme-accent-bg-hover text-white font-bold rounded-xl text-xs transition-colors';
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeAlertModal() {
+            document.getElementById('alert-modal').classList.add('hidden');
+        }
+
+        function escapeJSString(str) {
+            return str.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/'/g, "\\'").replace(/"/g, '\\"');
+        }
+
+        // -------------------------------------------------------------
+        // إدارة وحفظ الحالة محلياً بثبات كلي دائم
+        // -------------------------------------------------------------
+        function saveToLocalStorage() {
+            try {
+                const dataToSave = {
+                    studentName: state.studentName,
+                    verbalTasks: state.verbalTasks,
+                    quantitativeTasks: state.quantitativeTasks,
+                    certificates: state.certificates,
+                    themePrimary: state.themePrimary,
+                    themeHover: state.themeHover
+                };
+                localStorage.setItem('mazen_platform_state_v9_permanent', JSON.stringify(dataToSave));
+            } catch (e) {
+                console.error("خطأ في حفظ البيانات محلياً", e);
+            }
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem('mazen_platform_state_v9_permanent');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed.studentName !== undefined) state.studentName = parsed.studentName;
+                    if (parsed.verbalTasks !== undefined) state.verbalTasks = parsed.verbalTasks;
+                    if (parsed.quantitativeTasks !== undefined) state.quantitativeTasks = parsed.quantitativeTasks;
+                    if (parsed.certificates !== undefined) state.certificates = parsed.certificates;
+                    if (parsed.themePrimary && parsed.themeHover) {
+                        state.themePrimary = parsed.themePrimary;
+                        state.themeHover = parsed.themeHover;
+                    }
+                }
+            } catch (e) {
+                console.error("خطأ في تحميل البيانات المخزنة", e);
+            }
+        }
+
+        // ربط جميع الدوال في النطاق العالمي لضمان عدم حدوث أي مشكلة أثناء الاستدعاء
+        window.showTab = showTab;
+        window.addTask = addTask;
+        window.toggleTaskStatus = toggleTaskStatus;
+        window.deleteTask = deleteTask;
+        window.openEditModal = openEditModal;
+        window.closeEditModal = closeEditModal;
+        window.saveEditedTask = saveEditedTask;
+        window.checkSectionCompletion = checkSectionCompletion;
+        window.switchCertCategory = switchCertCategory;
+        window.deleteCertificate = deleteCertificate;
+        window.saveStudentName = saveStudentName;
+        window.changeThemePalette = changeThemePalette;
+        window.closeAlertModal = closeAlertModal;
+    </script>
+</body>
+</html>
+
+```
